@@ -3,68 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- TEMPATKAN TAG VERIFIKASI GOOGLE DI BARIS BAWAH INI -->
   <meta name="google-site-verification" content="bQzX5D7n6dIADTaVRc9hgNOXL4DixF8uhW0Dok6s9No" />
-
-  <title>Berkuah</title>
+  <meta name="description" content="Berkuah — Kumpulan aplikasi web sederhana dan bermanfaat, termasuk Nota Digital untuk mencatat dan membagikan struk pembelian.">
+  <title>Berkuah — Aplikasi Web Sederhana</title>
   <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #0f172a;
+      --accent-hover: #334155;
+      --badge-bg: #f1f5f9;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f8f9fa;
-      color: #212529;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .container {
-      max-width: 600px;
-      width: 100%;
-      background: #ffffff;
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      text-align: center;
-    }
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-    p {
-      color: #6c757d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    .wrapper {
+      max-width: 640px;
+      width: 100%;
+      margin: auto;
+    }
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 24px;
     }
-    .links a {
-      display: inline-block;
-      margin: 6px;
-      padding: 10px 20px;
-      background-color: #212529;
+
+    .features li {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent);
       color: #ffffff;
       text-decoration: none;
-      border-radius: 6px;
+      font-weight: 500;
       font-size: 0.95rem;
-      transition: background-color 0.2s;
+      padding: 12px 22px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
     }
-    .links a:hover {
-      background-color: #495057;
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    footer {
+      max-width: 640px;
+      width: 100%;
+      margin: 48px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px;
+      }
+      .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Halo, selamat datang di Berkuah</h1>
-    <p>Halaman ini sedang dalam pengembangan. Nantikan pembaruan proyek dan catatan terbaru di sini.</p>
-    <div class="links">
-      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+
+  <main class="wrapper">
+    <header>
+      <div class="brand">berkuah</div>
+      <p class="tagline">Ruang kumpulan aplikasi web ringan, praktis, dan siap pakai.</p>
+    </header>
+
+    <div class="section-title">Aplikasi Tersedia</div>
+
+    <article class="card">
+      <div class="card-header">
+        <h1 class="card-title">Nota Digital</h1>
+        <span class="badge">Gratis</span>
+      </div>
+      <p class="card-desc">
+        Catat rincian pembelian dengan cepat, hitung total otomatis, dan bagikan struk dalam format gambar PNG atau tautan hanya-baca langsung ke WhatsApp.
+      </p>
+      <ul class="features">
+        <li>Hitung Otomatis</li>
+        <li>Ekspor Struk PNG</li>
+        <li>Link Read-Only</li>
+        <li>Simpan Riwayat</li>
+      </ul>
+      <a href="/nota" class="btn">Buka Nota Digital →</a>
+    </article>
+  </main>
+
+  <footer>
+    <span>© 2026 Berkuah</span>
+    <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
 </body>
 </html>
